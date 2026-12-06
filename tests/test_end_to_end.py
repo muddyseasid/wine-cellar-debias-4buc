@@ -364,6 +364,50 @@ class TestEndToEndCellarSystem(unittest.TestCase):
         self.assertEqual(snap.version, 2)
         self.assertIn("R-PERSIST", [r.rule_id for r in snap.rules])
 
+    def test_selection_entry_writes_rank_cellar_ledger_and_diversifies(self) -> None:
+        """TRAP-58/59/60 through the real selection entry (runtime pipeline + WAL ledger)."""
+        rt = CellarRecallRuntime.from_sample_data(db_path=self.db_path)
+        tel = rt.routes_by_code["SH-BJ-NORTH"]
+        res = rt.run_pipeline(
+            query_id="ENTRY-LEDGER",
+            query_text="勃艮第 波尔多 香槟 巴罗洛 矿物 高酸",
+            telemetry=tel,
+            final_top_k=6,
+        )
+        # Conservation still holds after the new ranking stages.
+        self.assertTrue(res["conservation"]["conservation_ok"])
+
+        ledger = res["batch_rank_ledger"]
+        eligible_total = res["conservation"]["unique_recalled_count"]
+        self.assertEqual(len(ledger), eligible_total)
+        self.assertEqual([row["final_rank"] for row in ledger], list(range(1, eligible_total + 1)))
+        # Every ledger row binds a rank to a concrete cellar zone.
+        self.assertTrue(all(row["cellar_zone"] for row in ledger))
+        recommended = [row for row in ledger if row["bucket"] == "RECOMMENDED"]
+        overflow = [row for row in ledger if row["bucket"] == "OVERFLOW"]
+        self.assertEqual(len(recommended), 6)
+        self.assertEqual(len(overflow), eligible_total - 6)
+
+        # A multi-cellar eligible pool must produce a multi-cellar final batch.
+        diversity = res["cellar_diversity"]
+        self.assertGreaterEqual(diversity["distinct_cellar_zone_count"], 2)
+        self.assertTrue(diversity["multi_cellar_batch"])
+        zones = [row["cellar_zone"] for row in recommended]
+        max_run = cur = 1
+        for i in range(1, len(zones)):
+            cur = cur + 1 if zones[i] == zones[i - 1] else 1
+            max_run = max(max_run, cur)
+        self.assertLessEqual(max_run, 2)
+
+        # The ledger is persisted, not just returned inline.
+        persisted = rt.audit_service.recent_runs(limit=1)[0]
+        self.assertEqual(
+            [row["lot_id"] for row in persisted["batch_rank_ledger"]],
+            [row["lot_id"] for row in ledger],
+        )
+        self.assertEqual(persisted["cellar_diversity"]["cellar_zone_counts"],
+                         diversity["cellar_zone_counts"])
+
 
 if __name__ == "__main__":
     unittest.main()

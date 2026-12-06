@@ -152,6 +152,55 @@ class TestSommelierEvalLog(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.svc.record_run(fusion, guard, debias, expected_token=stale_token)
 
+    def test_batch_rank_ledger_records_every_rank_with_cellar_zone(self) -> None:
+        from wine_cellar_recall.ips_vintage_debias.contracts import IpsDebiasReport as FullReport
+        from wine_cellar_recall.ips_vintage_debias.contracts import DebiasedWineOffer as Offer
+
+        fusion, guard, _ = _make_pipeline_outputs()
+        # Build a full M5 report carrying the complete (pre Top-K) ranked sequence.
+        all_offers = tuple(
+            Offer(
+                lot_id=f"L{i}", wine_name=f"Wine {i}", appellation="App",
+                cellar_zone="ZA" if i % 2 else "ZB", dispatch_mode="REEFER_COLD_CHAIN",
+                fused_score=0.9 - i * 0.1, observed_feedback_rate=0.2,
+                propensity_score=0.8, ips_weight=1.25, weight_clipped=False,
+                debiased_feedback=0.2, final_rank_score=0.7 - i * 0.05,
+                final_rank=i, sample_shrinkage=1.0, effective_blend_alpha=0.35,
+            )
+            for i in range(1, 5)
+        )
+        debias = FullReport(
+            "Q-AUD", 2, "hash-v2",
+            ranked_offers=all_offers[:2],
+            overflow_lot_ids=("L3", "L4"),
+            clipped_weight_count=0, effective_sample_size=2.0, mean_ips_weight=1.25,
+            estimator_mode="SNIPS_CLIPPED",
+            cellar_zone_counts={"ZA": 2, "ZB": 2}, distinct_cellar_zone_count=2,
+            diversified=True, all_ranked_offers=all_offers,
+        )
+        record = self.svc.record_run(fusion, guard, debias, run_id="RUN-LEDGER-01")
+        ledger = record.batch_rank_ledger
+        self.assertEqual([row["final_rank"] for row in ledger], [1, 2, 3, 4])
+        self.assertEqual([row["lot_id"] for row in ledger], ["L1", "L2", "L3", "L4"])
+        self.assertTrue(all(row["cellar_zone"] in {"ZA", "ZB"} for row in ledger))
+        self.assertEqual(
+            [row["bucket"] for row in ledger],
+            ["RECOMMENDED", "RECOMMENDED", "OVERFLOW", "OVERFLOW"],
+        )
+        diversity = record.cellar_diversity
+        self.assertTrue(diversity["multi_cellar_batch"])
+        self.assertEqual(diversity["distinct_cellar_zone_count"], 2)
+        self.assertTrue(diversity["diversified"])
+        # Kept-batch zone counts only cover the Top-K recommendations.
+        self.assertEqual(diversity["cellar_zone_counts"], {"ZA": 1, "ZB": 1})
+        # The full eligible-pool distribution is retained separately.
+        self.assertEqual(diversity["eligible_pool_zone_counts"], {"ZA": 2, "ZB": 2})
+
+        # The same ledger must be persisted into the SQLite WAL payload.
+        persisted = self.svc.recent_runs(limit=1)[0]
+        self.assertEqual(len(persisted["batch_rank_ledger"]), 4)
+        self.assertEqual(persisted["cellar_diversity"]["cellar_zone_counts"], {"ZA": 1, "ZB": 1})
+
 
 if __name__ == "__main__":
     unittest.main()

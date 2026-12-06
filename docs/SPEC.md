@@ -52,6 +52,18 @@ M6 stock_freeze_sync  ──┴────────────────�
 2. 集合守恒：`recalled_ids = recommended_ids ∪ overflow_ids ∪ embargoed_ids`。
 3. 计数守恒：`unique_recalled_count = eligible_recommended_count + embargo_intercepted_count + overflow_truncated_count`。
 
+### 2.5 冷启动、样本收缩与酒窖多样性（M5 `ips_vintage_debias`）
+
+- **TRAP-58 样本量收缩**：每款酒的纠偏混合权重按其自身曝光数线性收缩，`effective_blend_alpha = blend_alpha * min(1, impressions / shrinkage_floor_impressions)`。零曝光酒收缩系数为 0，终排完全由融合分决定；原始 IPS 权重仍照常参与 Kish ESS 监控，不被修改。
+- **TRAP-59 冷启动保底**：`impressions = 0`（或无曝光记录）的酒款标记 `is_cold_start`，观测反馈率取中性先验 `cold_start_prior_rate`（默认 0.5）。终排硬保底保证冷启动酒不得排在 `observed_feedback_rate < poor_feedback_rate`（默认 0.1）的老酒之后；触发保底的酒款标记 `cold_start_floor_applied` 并在报告 `floor_protected_lot_ids` 中登记。
+- **TRAP-60 酒窖多样性**：多酒窖可发时按融合分稳定贪心交织 `cellar_zone`，同一酒窖连续上榜不超过 `max_consecutive_same_cellar`（默认 2）；候选只剩单一酒窖时不强制打散。报告输出 `cellar_zone_counts`、`distinct_cellar_zone_count` 与 `diversified`。
+- 每条 `DebiasedWineOffer` 带 1 基 `final_rank`、`cellar_zone`、`sample_shrinkage`、`effective_blend_alpha` 与 `is_cold_start`；M5 报告的 `all_ranked_offers` 保留 Top-K 截断前的全量名次序列，供 M7 落账。
+
+### 2.6 名次-酒窖台账（M7 `sommelier_eval_log`）
+
+- `batch_rank_ledger`：每个热检放行酒款一行，字段含 `final_rank`、`lot_id`、`wine_name`、`cellar_zone`、`dispatch_mode`、`final_rank_score`、`bucket`（`RECOMMENDED` / `OVERFLOW`）、冷启动与收缩标记，名次在 Top-K 截断前打戳，溢出酒款同样可追溯。
+- `cellar_diversity`：本批入选酒款的酒窖覆盖汇总，含 `distinct_cellar_zone_count`、`multi_cellar_batch`、`cellar_zone_counts`、`max_consecutive_same_cellar` 与全候选池 `eligible_pool_zone_counts`。台账随 `payload_json` 原子写入 SQLite WAL。
+
 ## 3. HTTP API 路由清单
 
 | 方法 | 路径 | 所属模块 | 说明 |

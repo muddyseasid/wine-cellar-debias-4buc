@@ -10,9 +10,9 @@
 - **M2 `terroir_vec_recall`**：12 维风味与结构向量余弦检索，采用单趟 Welford 在线统计避免大偏移相消误差，并对零方差维度与零范数查询做防除零保护。
 - **M3 `cellar_score_fuser`**：RRF + 并列感知经验分位数多路融合，保障异构通道正仿射尺度不变性；支持空命中/单路失效平滑降级，并将结果缓存与 M6 冻结版本和策略哈希强绑定。
 - **M4 `thermal_ship_guard`**：恒温酒窖分区温度与夏季高温干线联动拦截，依据安全严格度格序裁决 `HARD_EMBARGO / TEMP_LOCK / CONDITIONAL_REEFER / ALLOW` 多规则冲突，缺失或越界遥测执行故障安全拦截。
-- **M5 `ips_vintage_debias`**：基于截断逆倾向权重（IPS / SNIPS）对放行酒款执行历史展示位置纠偏，严格隔离禁发批次并追踪 Top-K 溢出批次。
+- **M5 `ips_vintage_debias`**：基于截断逆倾向权重（IPS / SNIPS）对放行酒款执行历史展示位置纠偏，严格隔离禁发批次并追踪 Top-K 溢出批次。内置三道排序防线：低样本量纠偏权重线性收缩（TRAP-58，个别点击无法主导排位）、零曝光冷启动中性先验与"不得排在差评老酒之后"硬保底（TRAP-59）、多酒窖可发时的酒窖交织多样性（TRAP-60，同窖连出不超过 2）。
 - **M6 `stock_freeze_sync`**：基于 SQLite WAL 与 `BEGIN IMMEDIATE` 乐观锁 CAS 推进温区禁发清单版本，生成顺序无关的规范 SHA-256 策略哈希。
-- **M7 `sommelier_eval_log`**：核验召回、推荐、溢出与拦截批次的严格集合及数量守恒，持久化审计台账并支持原子 JSON 报告落盘。
+- **M7 `sommelier_eval_log`**：核验召回、推荐、溢出与拦截批次的严格集合及数量守恒，持久化审计台账并支持原子 JSON 报告落盘。台账额外写入每批 `batch_rank_ledger`（每条名次绑定酒款与酒窖，含溢出）与 `cellar_diversity`（多酒窖覆盖汇总），保证多酒窖可发时终排不会只出一个酒窖且全程可追溯。
 
 ## 快速开始（纯 Python 3.11 标准库）
 

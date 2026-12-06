@@ -63,6 +63,67 @@ def verify_lot_conservation(
     )
 
 
+def build_batch_rank_ledger(debias_report: IpsDebiasReport) -> tuple[dict[str, Any], ...]:
+    """Materialize the per-batch rank -> lot -> cellar ledger entries (TRAP-60).
+
+    Every thermally eligible lot gets exactly one row: kept recommendations are
+    marked ``RECOMMENDED`` and Top-K truncations ``OVERFLOW``. The ledger is the
+    authoritative trace that final ranks and cellar zones were recorded together.
+    """
+    kept_ids = {o.lot_id for o in debias_report.ranked_offers}
+    full_ranking = debias_report.all_ranked_offers or debias_report.ranked_offers
+    rows: list[dict[str, Any]] = []
+    for offer in full_ranking:
+        rows.append(
+            {
+                "final_rank": offer.final_rank,
+                "lot_id": offer.lot_id,
+                "wine_name": offer.wine_name,
+                "cellar_zone": offer.cellar_zone,
+                "dispatch_mode": offer.dispatch_mode,
+                "final_rank_score": round(offer.final_rank_score, 6),
+                "fused_score": round(offer.fused_score, 6),
+                "is_cold_start": offer.is_cold_start,
+                "cold_start_floor_applied": offer.cold_start_floor_applied,
+                "sample_shrinkage": round(offer.sample_shrinkage, 6),
+                "cellar_diversified": offer.cellar_diversified,
+                "bucket": "RECOMMENDED" if offer.lot_id in kept_ids else "OVERFLOW",
+            }
+        )
+    ledger_ids = {r["lot_id"] for r in rows}
+    if debias_report.all_ranked_offers:
+        # Full ranking is available: every eligible lot must appear exactly once.
+        assert set(debias_report.overflow_lot_ids) <= ledger_ids
+        assert kept_ids <= ledger_ids
+    return tuple(rows)
+
+
+def build_cellar_diversity(debias_report: IpsDebiasReport) -> dict[str, Any]:
+    """Summarize cellar-zone coverage of the shipped batch for ledger auditing."""
+    kept_zones = [o.cellar_zone for o in debias_report.ranked_offers]
+    kept_counts: dict[str, int] = {}
+    for zone in kept_zones:
+        kept_counts[zone] = kept_counts.get(zone, 0) + 1
+    max_run = 0
+    run_zone: str | None = None
+    run_len = 0
+    for zone in kept_zones:
+        if zone == run_zone:
+            run_len += 1
+        else:
+            run_zone = zone
+            run_len = 1
+        max_run = max(max_run, run_len)
+    return {
+        "distinct_cellar_zone_count": len(kept_counts),
+        "multi_cellar_batch": len(kept_counts) >= 2,
+        "cellar_zone_counts": dict(sorted(kept_counts.items())),
+        "max_consecutive_same_cellar": max_run,
+        "diversified": debias_report.diversified,
+        "eligible_pool_zone_counts": dict(debias_report.cellar_zone_counts),
+    }
+
+
 def build_audit_record(
     fusion_result: FusionResult,
     guard_report: ThermalGuardReport,
@@ -86,6 +147,8 @@ def build_audit_record(
         recommendations=tuple(o.to_dict() for o in debias_report.ranked_offers),
         embargo_slips=tuple(s.to_dict() for s in guard_report.intercepted_slips),
         created_at=utc_now_iso(),
+        batch_rank_ledger=build_batch_rank_ledger(debias_report),
+        cellar_diversity=build_cellar_diversity(debias_report),
     )
 
 

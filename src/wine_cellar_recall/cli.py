@@ -185,10 +185,17 @@ class CellarRecallRuntime:
                 "overflow_count": len(debias_rep.overflow_lot_ids),
                 "clipped_weight_count": debias_rep.clipped_weight_count,
                 "effective_sample_size": round(debias_rep.effective_sample_size, 4),
+                "cold_start_lot_ids": list(debias_rep.cold_start_lot_ids),
+                "floor_protected_lot_ids": list(debias_rep.floor_protected_lot_ids),
+                "shrunken_lot_ids": list(debias_rep.shrunken_lot_ids),
+                "distinct_cellar_zone_count": debias_rep.distinct_cellar_zone_count,
+                "diversified": debias_rep.diversified,
             },
             "conservation": audit_rec.conservation.to_dict(),
             "recommendations": list(audit_rec.recommendations),
             "embargo_slips": list(audit_rec.embargo_slips),
+            "batch_rank_ledger": list(audit_rec.batch_rank_ledger),
+            "cellar_diversity": dict(audit_rec.cellar_diversity),
         }
 
 

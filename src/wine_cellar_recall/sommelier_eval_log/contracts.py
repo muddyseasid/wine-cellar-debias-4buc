@@ -51,6 +51,8 @@ class SommelierAuditRecord:
     recommendations: tuple[dict[str, Any], ...]
     embargo_slips: tuple[dict[str, Any], ...]
     created_at: str
+    batch_rank_ledger: tuple[dict[str, Any], ...] = field(default_factory=tuple)
+    cellar_diversity: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -66,6 +68,8 @@ class SommelierAuditRecord:
             "conservation": self.conservation.to_dict(),
             "recommendations": list(self.recommendations),
             "embargo_slips": list(self.embargo_slips),
+            "batch_rank_ledger": list(self.batch_rank_ledger),
+            "cellar_diversity": dict(self.cellar_diversity),
             "created_at": self.created_at,
         }
 

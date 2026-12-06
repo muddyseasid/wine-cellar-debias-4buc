@@ -61,7 +61,11 @@
     "min_propensity": 0.12,
     "max_weight_cap": 6.5,
     "blend_alpha": 0.35,
-    "use_snips": true
+    "use_snips": true,
+    "shrinkage_floor_impressions": 50,
+    "cold_start_prior_rate": 0.5,
+    "poor_feedback_rate": 0.1,
+    "max_consecutive_same_cellar": 2
   },
   "initial_freeze_rules": [
     {
