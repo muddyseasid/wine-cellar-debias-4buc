@@ -1,0 +1,64 @@
+{
+  "routes": [
+    {
+      "route_code": "SH-BJ-NORTH",
+      "destination_city": "Beijing",
+      "ambient_temp": 23.5,
+      "temp_unit": "C",
+      "reefer_available": true,
+      "transit_hours": 18,
+      "cellar_zone_temps_c": {
+        "BURGUNDY_VAULT_A": 13.4,
+        "BORDEAUX_VAULT_B": 14.8,
+        "CHAMPAGNE_CHILL_C": 10.6,
+        "ITALY_PIEDMONT_D": 14.5,
+        "NEW_WORLD_E": 15.2
+      }
+    },
+    {
+      "route_code": "SH-GZ-SOUTH",
+      "destination_city": "Guangzhou",
+      "ambient_temp": 28.5,
+      "temp_unit": "C",
+      "reefer_available": true,
+      "transit_hours": 30,
+      "cellar_zone_temps_c": {
+        "BURGUNDY_VAULT_A": 13.8,
+        "BORDEAUX_VAULT_B": 15.1,
+        "CHAMPAGNE_CHILL_C": 10.9,
+        "ITALY_PIEDMONT_D": 14.8,
+        "NEW_WORLD_E": 15.5
+      }
+    },
+    {
+      "route_code": "SH-CD-WEST",
+      "destination_city": "Chengdu",
+      "ambient_temp": 24.5,
+      "temp_unit": "C",
+      "reefer_available": true,
+      "transit_hours": 36,
+      "cellar_zone_temps_c": {
+        "BURGUNDY_VAULT_A": 13.6,
+        "BORDEAUX_VAULT_B": 15.0,
+        "CHAMPAGNE_CHILL_C": 11.2,
+        "ITALY_PIEDMONT_D": 16.2,
+        "NEW_WORLD_E": 15.8
+      }
+    },
+    {
+      "route_code": "SH-HZ-EAST",
+      "destination_city": "Hangzhou",
+      "ambient_temp": 19.0,
+      "temp_unit": "C",
+      "reefer_available": true,
+      "transit_hours": 6,
+      "cellar_zone_temps_c": {
+        "BURGUNDY_VAULT_A": 13.2,
+        "BORDEAUX_VAULT_B": 14.6,
+        "CHAMPAGNE_CHILL_C": 10.4,
+        "ITALY_PIEDMONT_D": 14.2,
+        "NEW_WORLD_E": 15.0
+      }
+    }
+  ]
+}

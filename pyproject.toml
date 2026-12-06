@@ -1,0 +1,15 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wine-cellar-recall"
+version = "1.0.0"
+description = "Fine wine multi-channel sommelier recall with cold-chain thermal embargo linkage (Python 3.11 stdlib-only)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+wine-cellar-cli = "wine_cellar_recall.cli:main"
+wine-cellar-server = "wine_cellar_recall.server:main"

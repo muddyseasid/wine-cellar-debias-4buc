@@ -1,0 +1,104 @@
+{
+  "policy_id": "cellar-thermal-2026-summer",
+  "bm25": {
+    "k1": 1.35,
+    "b": 0.72,
+    "softmax_temperature": 1.0,
+    "region_boost": 1.4,
+    "vintage_exact_boost": 1.8,
+    "estate_boost": 1.5
+  },
+  "terroir_vector": {
+    "dimensions": [
+      "acidity",
+      "tannin",
+      "oak",
+      "minerality",
+      "red_fruit",
+      "dark_fruit",
+      "citrus",
+      "floral",
+      "spice",
+      "salinity",
+      "aging_potential",
+      "body"
+    ],
+    "variance_floor": 1e-12,
+    "min_cosine_floor": -1.0
+  },
+  "fusion": {
+    "rrf_k": 40,
+    "quantile_blend": 0.45,
+    "rrf_blend": 0.55,
+    "channel_weights": {
+      "lexical": 0.48,
+      "terroir": 0.37,
+      "provenance": 0.15
+    },
+    "cache_capacity": 128
+  },
+  "thermal_guard": {
+    "default_max_ambient_c": 26.0,
+    "reefer_threshold_c": 22.0,
+    "hard_embargo_ambient_c": 30.0,
+    "min_valid_temp_c": -30.0,
+    "max_valid_temp_c": 65.0,
+    "cellar_zone_limits_c": {
+      "BURGUNDY_VAULT_A": 15.0,
+      "BORDEAUX_VAULT_B": 16.5,
+      "CHAMPAGNE_CHILL_C": 12.0,
+      "ITALY_PIEDMONT_D": 16.0,
+      "NEW_WORLD_E": 18.0
+    },
+    "sensitive_categories": [
+      "grand_cru_burgundy",
+      "vintage_champagne",
+      "aged_barolo"
+    ]
+  },
+  "ips_debias": {
+    "decay_eta": 0.85,
+    "min_propensity": 0.12,
+    "max_weight_cap": 6.5,
+    "blend_alpha": 0.35,
+    "use_snips": true
+  },
+  "initial_freeze_rules": [
+    {
+      "rule_id": "R-HEAT-SOUTH-30",
+      "scope_route": "SH-GZ-SOUTH",
+      "scope_zone": "*",
+      "action": "HARD_EMBARGO",
+      "priority": 100,
+      "max_ambient_c": 28.0,
+      "reason": "华南干线夏季高温超阈值停发恒温酒品"
+    },
+    {
+      "rule_id": "R-ZONE-CHAMPAGNE-REEFER",
+      "scope_route": "*",
+      "scope_zone": "CHAMPAGNE_CHILL_C",
+      "action": "CONDITIONAL_REEFER",
+      "priority": 75,
+      "max_ambient_c": 20.0,
+      "reason": "香槟冷库出库须全程冷藏车温控"
+    },
+    {
+      "rule_id": "R-VIP-EXPRESS-ALLOW",
+      "scope_route": "SH-GZ-SOUTH",
+      "scope_zone": "BURGUNDY_VAULT_A",
+      "action": "ALLOW",
+      "priority": 40,
+      "max_ambient_c": 29.0,
+      "reason": "高端宴席优先通道申请"
+    },
+    {
+      "rule_id": "R-HUMIDITY-HOLD-D",
+      "scope_route": "SH-CD-WEST",
+      "scope_zone": "ITALY_PIEDMONT_D",
+      "action": "TEMP_LOCK",
+      "priority": 88,
+      "max_ambient_c": 24.0,
+      "reason": "西南转运仓湿度与温控巡检暂扣"
+    }
+  ]
+}

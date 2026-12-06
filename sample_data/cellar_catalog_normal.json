@@ -1,0 +1,271 @@
+{
+  "catalog_id": "fine-wine-cellar-2026-q3",
+  "wines": [
+    {
+      "lot_id": "LOT-BDX-2016-01",
+      "wine_name": "Chateau Pichon Longueville Comtesse de Lalande 2016",
+      "estate": "Chateau Pichon Lalande",
+      "appellation": "Pauillac AOC 波尔多左岸",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2016,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Cabernet Franc"],
+      "tasting_notes": "黑醋栗、雪松、铅笔芯与丝滑单宁，结构紧致陈年潜力极佳，波尔多左岸名庄",
+      "cellar_zone": "BORDEAUX_VAULT_B",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.94,
+      "aroma_vector": {
+        "acidity": 0.72, "tannin": 0.91, "oak": 0.84, "minerality": 0.74,
+        "red_fruit": 0.45, "dark_fruit": 0.95, "citrus": 0.12, "floral": 0.38,
+        "spice": 0.76, "salinity": 0.30, "aging_potential": 0.96, "body": 0.92
+      },
+      "exposure_history": {"avg_display_rank": 1.2, "impressions": 420, "clicks": 68, "orders": 14}
+    },
+    {
+      "lot_id": "LOT-BDX-2015-02",
+      "wine_name": "Chateau Palmer 2015",
+      "estate": "Chateau Palmer",
+      "appellation": "Margaux AOC 波尔多左岸",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2015,
+      "varietals": ["Merlot", "Cabernet Sauvignon", "Petit Verdot"],
+      "tasting_notes": "紫罗兰花香、黑莓、甘草与天鹅绒单宁，玛歌产区波尔多左岸经典年份",
+      "cellar_zone": "BORDEAUX_VAULT_B",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.92,
+      "aroma_vector": {
+        "acidity": 0.68, "tannin": 0.86, "oak": 0.80, "minerality": 0.62,
+        "red_fruit": 0.52, "dark_fruit": 0.92, "citrus": 0.10, "floral": 0.78,
+        "spice": 0.72, "salinity": 0.24, "aging_potential": 0.94, "body": 0.89
+      },
+      "exposure_history": {"avg_display_rank": 6.4, "impressions": 150, "clicks": 26, "orders": 7}
+    },
+    {
+      "lot_id": "LOT-BDX-2018-03",
+      "wine_name": "Vieux Chateau Certan 2018",
+      "estate": "Vieux Chateau Certan",
+      "appellation": "Pomerol AOC 波尔多右岸",
+      "region_group": "Bordeaux Right Bank",
+      "vintage": 2018,
+      "varietals": ["Merlot", "Cabernet Franc"],
+      "tasting_notes": "成熟李子、松露、可可与精致橡木，波美侯波尔多右岸丰润风格",
+      "cellar_zone": "BORDEAUX_VAULT_B",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.91,
+      "aroma_vector": {
+        "acidity": 0.64, "tannin": 0.82, "oak": 0.78, "minerality": 0.58,
+        "red_fruit": 0.58, "dark_fruit": 0.90, "citrus": 0.08, "floral": 0.64,
+        "spice": 0.68, "salinity": 0.22, "aging_potential": 0.91, "body": 0.90
+      },
+      "exposure_history": {"avg_display_rank": 4.5, "impressions": 210, "clicks": 30, "orders": 6}
+    },
+    {
+      "lot_id": "LOT-BUR-2019-04",
+      "wine_name": "Domaine Armand Rousseau Gevrey-Chambertin Clos Saint-Jacques 2019",
+      "estate": "Domaine Armand Rousseau",
+      "appellation": "Gevrey-Chambertin Premier Cru 勃艮第夜丘",
+      "region_group": "Burgundy Cote de Nuits",
+      "vintage": 2019,
+      "varietals": ["Pinot Noir"],
+      "tasting_notes": "野草莓、酸樱桃、玫瑰花瓣与石灰岩矿物感，细腻高酸黑皮诺，勃艮第夜丘名园",
+      "cellar_zone": "BURGUNDY_VAULT_A",
+      "sensitivity_category": "grand_cru_burgundy",
+      "provenance_score": 0.97,
+      "aroma_vector": {
+        "acidity": 0.88, "tannin": 0.68, "oak": 0.65, "minerality": 0.89,
+        "red_fruit": 0.96, "dark_fruit": 0.42, "citrus": 0.20, "floral": 0.91,
+        "spice": 0.64, "salinity": 0.52, "aging_potential": 0.95, "body": 0.64
+      },
+      "exposure_history": {"avg_display_rank": 1.5, "impressions": 380, "clicks": 60, "orders": 12}
+    },
+    {
+      "lot_id": "LOT-BUR-2018-05",
+      "wine_name": "Domaine Dujac Clos de la Roche Grand Cru 2018",
+      "estate": "Domaine Dujac",
+      "appellation": "Clos de la Roche Grand Cru 勃艮第特级园",
+      "region_group": "Burgundy Cote de Nuits",
+      "vintage": 2018,
+      "varietals": ["Pinot Noir"],
+      "tasting_notes": "整串发酵香料、覆盆子、紫罗兰与咸鲜矿物收尾，勃艮第特级园黑皮诺",
+      "cellar_zone": "BURGUNDY_VAULT_A",
+      "sensitivity_category": "grand_cru_burgundy",
+      "provenance_score": 0.95,
+      "aroma_vector": {
+        "acidity": 0.84, "tannin": 0.72, "oak": 0.68, "minerality": 0.86,
+        "red_fruit": 0.92, "dark_fruit": 0.54, "citrus": 0.18, "floral": 0.88,
+        "spice": 0.85, "salinity": 0.58, "aging_potential": 0.93, "body": 0.70
+      },
+      "exposure_history": {"avg_display_rank": 8.2, "impressions": 110, "clicks": 22, "orders": 6}
+    },
+    {
+      "lot_id": "LOT-BUR-2020-06",
+      "wine_name": "Domaine Leflaive Puligny-Montrachet Les Pucelles 2020",
+      "estate": "Domaine Leflaive",
+      "appellation": "Puligny-Montrachet Premier Cru 勃艮第伯恩丘",
+      "region_group": "Burgundy Cote de Beaune",
+      "vintage": 2020,
+      "varietals": ["Chardonnay"],
+      "tasting_notes": "白桃、柠檬皮、燧石矿物与克制橡木，咸鲜高酸霞多丽干白",
+      "cellar_zone": "BURGUNDY_VAULT_A",
+      "sensitivity_category": "grand_cru_burgundy",
+      "provenance_score": 0.93,
+      "aroma_vector": {
+        "acidity": 0.91, "tannin": 0.12, "oak": 0.62, "minerality": 0.95,
+        "red_fruit": 0.08, "dark_fruit": 0.05, "citrus": 0.89, "floral": 0.76,
+        "spice": 0.34, "salinity": 0.86, "aging_potential": 0.88, "body": 0.62
+      },
+      "exposure_history": {"avg_display_rank": 3.1, "impressions": 260, "clicks": 41, "orders": 9}
+    },
+    {
+      "lot_id": "LOT-CHP-2012-07",
+      "wine_name": "Krug Vintage Brut 2012",
+      "estate": "Champagne Krug",
+      "appellation": "Champagne AOC 年份香槟",
+      "region_group": "Champagne",
+      "vintage": 2012,
+      "varietals": ["Pinot Noir", "Chardonnay", "Meunier"],
+      "tasting_notes": "烤榛子、糖渍柑橘、白垩矿物与绵密气泡，高酸陈年年份香槟",
+      "cellar_zone": "CHAMPAGNE_CHILL_C",
+      "sensitivity_category": "vintage_champagne",
+      "provenance_score": 0.96,
+      "aroma_vector": {
+        "acidity": 0.96, "tannin": 0.10, "oak": 0.56, "minerality": 0.92,
+        "red_fruit": 0.24, "dark_fruit": 0.08, "citrus": 0.95, "floral": 0.68,
+        "spice": 0.42, "salinity": 0.88, "aging_potential": 0.94, "body": 0.58
+      },
+      "exposure_history": {"avg_display_rank": 2.0, "impressions": 340, "clicks": 54, "orders": 11}
+    },
+    {
+      "lot_id": "LOT-CHP-2013-08",
+      "wine_name": "Salon Le Mesnil Blanc de Blancs 2013",
+      "estate": "Champagne Salon",
+      "appellation": "Le Mesnil-sur-Oger Grand Cru 白中白香槟",
+      "region_group": "Champagne",
+      "vintage": 2013,
+      "varietals": ["Chardonnay"],
+      "tasting_notes": "青柠、白垩石粉、海盐咸鲜与凌厉高酸，单一特级园白中白年份香槟",
+      "cellar_zone": "CHAMPAGNE_CHILL_C",
+      "sensitivity_category": "vintage_champagne",
+      "provenance_score": 0.98,
+      "aroma_vector": {
+        "acidity": 0.98, "tannin": 0.08, "oak": 0.18, "minerality": 0.98,
+        "red_fruit": 0.05, "dark_fruit": 0.04, "citrus": 0.97, "floral": 0.72,
+        "spice": 0.25, "salinity": 0.95, "aging_potential": 0.97, "body": 0.48
+      },
+      "exposure_history": {"avg_display_rank": 7.5, "impressions": 120, "clicks": 25, "orders": 8}
+    },
+    {
+      "lot_id": "LOT-ITA-2016-09",
+      "wine_name": "Giacomo Conterno Barolo Francia 2016",
+      "estate": "Giacomo Conterno",
+      "appellation": "Barolo DOCG 意大利皮埃蒙特巴罗洛",
+      "region_group": "Piedmont Barolo",
+      "vintage": 2016,
+      "varietals": ["Nebbiolo"],
+      "tasting_notes": "干玫瑰、焦油、红樱桃与强劲内比奥罗单宁，高酸陈年巴罗洛经典",
+      "cellar_zone": "ITALY_PIEDMONT_D",
+      "sensitivity_category": "aged_barolo",
+      "provenance_score": 0.94,
+      "aroma_vector": {
+        "acidity": 0.90, "tannin": 0.96, "oak": 0.55, "minerality": 0.80,
+        "red_fruit": 0.88, "dark_fruit": 0.46, "citrus": 0.26, "floral": 0.89,
+        "spice": 0.78, "salinity": 0.48, "aging_potential": 0.98, "body": 0.82
+      },
+      "exposure_history": {"avg_display_rank": 5.2, "impressions": 195, "clicks": 33, "orders": 7}
+    },
+    {
+      "lot_id": "LOT-ITA-2017-10",
+      "wine_name": "Tenuta San Guido Sassicaia 2017",
+      "estate": "Tenuta San Guido",
+      "appellation": "Bolgheri Sassicaia DOC 托斯卡纳",
+      "region_group": "Tuscany Bolgheri",
+      "vintage": 2017,
+      "varietals": ["Cabernet Sauvignon", "Cabernet Franc"],
+      "tasting_notes": "地中海草本、黑醋栗、雪松与精细单宁，意大利托斯卡纳赤霞珠名庄",
+      "cellar_zone": "ITALY_PIEDMONT_D",
+      "sensitivity_category": "super_tuscan",
+      "provenance_score": 0.90,
+      "aroma_vector": {
+        "acidity": 0.76, "tannin": 0.84, "oak": 0.74, "minerality": 0.72,
+        "red_fruit": 0.56, "dark_fruit": 0.88, "citrus": 0.16, "floral": 0.48,
+        "spice": 0.75, "salinity": 0.44, "aging_potential": 0.90, "body": 0.84
+      },
+      "exposure_history": {"avg_display_rank": 2.8, "impressions": 290, "clicks": 40, "orders": 8}
+    },
+    {
+      "lot_id": "LOT-GER-2021-11",
+      "wine_name": "Egon Muller Scharzhofberger Riesling Kabinett 2021",
+      "estate": "Egon Muller",
+      "appellation": "Mosel 德国摩泽尔雷司令",
+      "region_group": "Germany Mosel",
+      "vintage": 2021,
+      "varietals": ["Riesling"],
+      "tasting_notes": "青苹果、青柠、板岩矿物与晶莹高酸，德国摩泽尔轻盈咸鲜雷司令",
+      "cellar_zone": "NEW_WORLD_E",
+      "sensitivity_category": "fine_white",
+      "provenance_score": 0.93,
+      "aroma_vector": {
+        "acidity": 0.97, "tannin": 0.05, "oak": 0.10, "minerality": 0.96,
+        "red_fruit": 0.06, "dark_fruit": 0.02, "citrus": 0.94, "floral": 0.84,
+        "spice": 0.20, "salinity": 0.82, "aging_potential": 0.92, "body": 0.34
+      },
+      "exposure_history": {"avg_display_rank": 9.0, "impressions": 95, "clicks": 20, "orders": 5}
+    },
+    {
+      "lot_id": "LOT-USA-2019-12",
+      "wine_name": "Opus One Napa Valley 2019",
+      "estate": "Opus One Winery",
+      "appellation": "Oakville Napa Valley 美国纳帕谷",
+      "region_group": "California Napa Valley",
+      "vintage": 2019,
+      "varietals": ["Cabernet Sauvignon", "Merlot", "Petit Verdot", "Cabernet Franc"],
+      "tasting_notes": "黑莓果酱、浓缩咖啡、香草橡木与丰满酒体，美国纳帕谷赤霞珠混酿",
+      "cellar_zone": "NEW_WORLD_E",
+      "sensitivity_category": "new_world_icon",
+      "provenance_score": 0.88,
+      "aroma_vector": {
+        "acidity": 0.62, "tannin": 0.88, "oak": 0.92, "minerality": 0.45,
+        "red_fruit": 0.40, "dark_fruit": 0.96, "citrus": 0.08, "floral": 0.32,
+        "spice": 0.82, "salinity": 0.18, "aging_potential": 0.89, "body": 0.96
+      },
+      "exposure_history": {"avg_display_rank": 1.8, "impressions": 460, "clicks": 62, "orders": 12}
+    },
+    {
+      "lot_id": "LOT-RHN-2017-13",
+      "wine_name": "Domaine Jean-Louis Chave Hermitage Rouge 2017",
+      "estate": "Domaine J.L. Chave",
+      "appellation": "Hermitage AOC 法国北罗讷河谷",
+      "region_group": "Northern Rhone",
+      "vintage": 2017,
+      "varietals": ["Syrah"],
+      "tasting_notes": "黑胡椒、熏肉、黑橄榄与花岗岩矿物，北罗讷河谷西拉雄浑陈年佳酿",
+      "cellar_zone": "BORDEAUX_VAULT_B",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.92,
+      "aroma_vector": {
+        "acidity": 0.74, "tannin": 0.89, "oak": 0.70, "minerality": 0.82,
+        "red_fruit": 0.42, "dark_fruit": 0.91, "citrus": 0.10, "floral": 0.56,
+        "spice": 0.94, "salinity": 0.50, "aging_potential": 0.95, "body": 0.90
+      },
+      "exposure_history": {"avg_display_rank": 6.8, "impressions": 135, "clicks": 24, "orders": 6}
+    },
+    {
+      "lot_id": "LOT-USA-2021-14",
+      "wine_name": "Kistler Vineyards Les Noisetiers Chardonnay 2021",
+      "estate": "Kistler Vineyards",
+      "appellation": "Sonoma Coast 美国索诺玛海岸",
+      "region_group": "California Sonoma",
+      "vintage": 2021,
+      "varietals": ["Chardonnay"],
+      "tasting_notes": "烤榛子、黄苹果、奶油橡木与明亮酸度，新世界经典霞多丽干白",
+      "cellar_zone": "NEW_WORLD_E",
+      "sensitivity_category": "fine_white",
+      "provenance_score": 0.84,
+      "aroma_vector": {
+        "acidity": 0.78, "tannin": 0.10, "oak": 0.84, "minerality": 0.64,
+        "red_fruit": 0.06, "dark_fruit": 0.04, "citrus": 0.76, "floral": 0.48,
+        "spice": 0.46, "salinity": 0.40, "aging_potential": 0.76, "body": 0.78
+      },
+      "exposure_history": {"avg_display_rank": 4.2, "impressions": 220, "clicks": 28, "orders": 5}
+    }
+  ]
+}

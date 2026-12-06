@@ -1,0 +1,108 @@
+{
+  "scenario_id": "degraded-summer-stress-batch",
+  "description": "Dirty & boundary inputs exercising extreme BM25 scores, constant aroma axes, missing telemetry, conflicting rules, and empty lexical channel fallback.",
+  "wines": [
+    {
+      "lot_id": "LOT-DEG-01",
+      "wine_name": "Chateau Latour Extreme Boost 2010",
+      "estate": "Chateau Latour",
+      "appellation": "Pauillac AOC 波尔多左岸",
+      "region_group": "Bordeaux Left Bank",
+      "vintage": 2010,
+      "varietals": ["Cabernet Sauvignon"],
+      "tasting_notes": "黑醋栗 矿物 陈年 极端分值测试样本",
+      "cellar_zone": "BORDEAUX_VAULT_B",
+      "sensitivity_category": "classified_bordeaux",
+      "provenance_score": 0.95,
+      "external_boost": 2500.0,
+      "aroma_vector": {
+        "acidity": 0.80, "tannin": 0.95, "oak": 0.85, "minerality": 0.78,
+        "red_fruit": 0.40, "dark_fruit": 0.96, "citrus": 0.50, "floral": 0.50,
+        "spice": 0.72, "salinity": 0.50, "aging_potential": 0.98, "body": 0.94
+      },
+      "exposure_history": {"avg_display_rank": 0.0, "impressions": 100, "clicks": 20, "orders": 4}
+    },
+    {
+      "lot_id": "LOT-DEG-02",
+      "wine_name": "Domaine Romanee Boundary 2019",
+      "estate": "Domaine Romanee",
+      "appellation": "Vosne-Romanee 勃艮第夜丘",
+      "region_group": "Burgundy Cote de Nuits",
+      "vintage": 2019,
+      "varietals": ["Pinot Noir"],
+      "tasting_notes": "红果 花香 矿物 极端分值对照样本",
+      "cellar_zone": "BURGUNDY_VAULT_A",
+      "sensitivity_category": "grand_cru_burgundy",
+      "provenance_score": 0.93,
+      "external_boost": 2498.5,
+      "aroma_vector": {
+        "acidity": 0.86, "tannin": 0.65, "oak": 0.60, "minerality": 0.88,
+        "red_fruit": 0.94, "dark_fruit": 0.45, "citrus": 0.50, "floral": 0.50,
+        "spice": 0.68, "salinity": 0.50, "aging_potential": 0.94, "body": 0.66
+      },
+      "exposure_history": {"avg_display_rank": 45.0, "impressions": 50, "clicks": 15, "orders": 5}
+    },
+    {
+      "lot_id": "LOT-DEG-03",
+      "wine_name": "Champagne Brut Sensor Drift 2014",
+      "estate": "Champagne Brut",
+      "appellation": "Champagne AOC 香槟",
+      "region_group": "Champagne",
+      "vintage": 2014,
+      "varietals": ["Chardonnay"],
+      "tasting_notes": "高酸 柑橘 矿物 传感器边界样本",
+      "cellar_zone": "CHAMPAGNE_CHILL_C",
+      "sensitivity_category": "vintage_champagne",
+      "provenance_score": 0.91,
+      "external_boost": 10.0,
+      "aroma_vector": {
+        "acidity": 0.94, "tannin": 0.12, "oak": "bad_value", "minerality": 0.92,
+        "red_fruit": 0.12, "dark_fruit": 0.08, "citrus": 0.50, "floral": 0.50,
+        "spice": 0.30, "salinity": 0.50, "aging_potential": 0.90, "body": 0.52
+      },
+      "exposure_history": {"avg_display_rank": 3.0, "impressions": 0, "clicks": 0, "orders": 0}
+    }
+  ],
+  "degraded_cases": {
+    "extreme_lexical_query": {
+      "query_id": "DEG-Q-EXTREME-LSE",
+      "query_text": "波尔多左岸 黑醋栗 矿物 陈年",
+      "destination_route": "SH-GZ-SOUTH",
+      "ambient_temp": 28.0,
+      "temp_unit": "C",
+      "reefer_available": false,
+      "cellar_zone_temps_c": {
+        "BURGUNDY_VAULT_A": 15.0,
+        "BORDEAUX_VAULT_B": 15.8,
+        "CHAMPAGNE_CHILL_C": 12.0
+      }
+    },
+    "empty_lexical_fallback_query": {
+      "query_id": "DEG-Q-EMPTY-LEX",
+      "query_text": "antarctica_glacier_void_xyz999",
+      "destination_route": "SH-HZ-EAST",
+      "ambient_temp": 68.0,
+      "temp_unit": "F",
+      "reefer_available": true,
+      "aroma_vector": {
+        "acidity": 0.92, "tannin": 0.15, "oak": 0.30, "minerality": 0.90,
+        "red_fruit": 0.15, "dark_fruit": 0.10, "citrus": 0.50, "floral": 0.50,
+        "spice": 0.35, "salinity": 0.50, "aging_potential": 0.90, "body": 0.55
+      },
+      "cellar_zone_temps_c": {
+        "BURGUNDY_VAULT_A": 13.0,
+        "BORDEAUX_VAULT_B": 14.0,
+        "CHAMPAGNE_CHILL_C": 10.5
+      }
+    },
+    "missing_telemetry_query": {
+      "query_id": "DEG-Q-MISSING-TEMP",
+      "query_text": "勃艮第 红果 花香",
+      "destination_route": "SH-BJ-NORTH",
+      "ambient_temp": null,
+      "temp_unit": "C",
+      "reefer_available": true,
+      "cellar_zone_temps_c": {}
+    }
+  }
+}

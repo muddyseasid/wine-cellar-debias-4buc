@@ -1,0 +1,26 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18307:8000"
+    environment:
+      PYTHONPATH: /app/src
+      CELLAR_APP_HOST: "0.0.0.0"
+      CELLAR_APP_PORT: "8000"
+      CELLAR_DB_PATH: /var/lib/wine_cellar/cellar_state.db
+      CELLAR_POLICY_PATH: /app/configs/cellar_recall_policy.json
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2).read()",
+        ]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped

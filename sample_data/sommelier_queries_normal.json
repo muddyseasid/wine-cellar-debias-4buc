@@ -1,0 +1,38 @@
+{
+  "queries": [
+    {
+      "query_id": "SOMM-2026-001",
+      "query_text": "波尔多左岸 2016 黑醋栗 单宁 陈年 配战斧牛排",
+      "target_vintage": 2016,
+      "destination_route": "SH-BJ-NORTH",
+      "top_k": 6,
+      "aroma_vector": {
+        "acidity": 0.72, "tannin": 0.90, "oak": 0.80, "minerality": 0.70,
+        "red_fruit": 0.45, "dark_fruit": 0.95, "citrus": 0.12, "floral": 0.42,
+        "spice": 0.78, "salinity": 0.30, "aging_potential": 0.95, "body": 0.90
+      }
+    },
+    {
+      "query_id": "SOMM-2026-002",
+      "query_text": "勃艮第 特级园 黑皮诺 花香 矿物 高酸",
+      "destination_route": "SH-GZ-SOUTH",
+      "top_k": 6,
+      "aroma_vector": {
+        "acidity": 0.88, "tannin": 0.65, "oak": 0.60, "minerality": 0.90,
+        "red_fruit": 0.95, "dark_fruit": 0.40, "citrus": 0.25, "floral": 0.92,
+        "spice": 0.70, "salinity": 0.55, "aging_potential": 0.92, "body": 0.65
+      }
+    },
+    {
+      "query_id": "SOMM-2026-003",
+      "query_text": "年份香槟 白中白 高酸 柑橘 咸鲜 矿物 配生蚝",
+      "destination_route": "SH-CD-WEST",
+      "top_k": 5,
+      "aroma_vector": {
+        "acidity": 0.97, "tannin": 0.08, "oak": 0.30, "minerality": 0.96,
+        "red_fruit": 0.10, "dark_fruit": 0.05, "citrus": 0.96, "floral": 0.74,
+        "spice": 0.28, "salinity": 0.92, "aging_potential": 0.94, "body": 0.50
+      }
+    }
+  ]
+}
